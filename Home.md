@@ -23,3 +23,5 @@ print(f"ㅇㅇ ㅇㅇ ㅇㅇ {age}")  <-f는 스트링 폼
 
 elvis연선자
 walrus 연산자
+
+LinkedList
