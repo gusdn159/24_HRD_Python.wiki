@@ -50,3 +50,28 @@ for i in range(len(numbers)):
 
 
 함수 -def 파이썬에서
+순수함수-pure function
+lambda함수
+
+소비형 함수 consumer
+return type void -> none
+def function(param_name: int) -> None:
+
+
+생산형 함수 supplier
+def function(None)
+
+함수형 함수 funtional
+def functional_function(param: int) -> int:
+
+# Show, display function
+
+def show_function()
+
+스와핑
+def swapping_values(value1: int, value2:int) -> tuple:
+    return (value2,value1)
+result = swapping_values(1_234,4_321)
+print(result)
+
+
