@@ -74,4 +74,6 @@ def swapping_values(value1: int, value2:int) -> tuple:
 result = swapping_values(1_234,4_321)
 print(result)
 
+caching 은닉화
+
 
