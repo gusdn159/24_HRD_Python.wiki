@@ -76,4 +76,72 @@ print(result)
 
 caching 은닉화
 
+/////////크롤 1
+from urllib.request import Request, urlopen
+from bs4 import BeautifulSoup
+import urllib.request
+
+dong_stores = list()
+
+# User-Agent 헤더 추가
+headers = {'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/85.0.4183.121 Safari/537.36'}
+
+# 요청 시 헤더를 추가하여 브라우저에서 온 것처럼 설정
+req = Request("https://www.melon.com/new/index.htm", headers=headers)
+html = urlopen(req)
+
+# 응답 확인
+print(html)
+
+# BeautifulSoup을 이용한 HTML 파싱
+soup_dong = BeautifulSoup(html, 'html.parser')
+tag_t_body = soup_dong.find('body')
+
+for store in tag_t_body.find_all('div'):
+    if len(store) <= 0:
+        break
+    store_td = store.find_all('ul')
+    dong_stores.append([store_td])
+
+print(f'RESULT of Crawling : \r\n{dong_stores}')
+//////////////크롤2
+from bs4 import BeautifulSoup
+import urllib.request
+Hollys_stores = list()
+# for page in range(1,51):
+#    Hollys_url=f"https://www.hollys.co.kr/store/korea/korStore2.do?pageNo={page}&sido=&gugun=&store="
+#    print(Hollys_url)
+#
+# html = urllib.request.urlopen("https://www.hollys.co.kr/store/korea/korStore2.do?pageNo=7&sido=&gugun=&store=")
+# print(html)
+# soup_hollys = BeautifulSoup(html,'html.parser')
+# print(soup_hollys)
+
+for page in range(1,51):
+    Hollys_url=f"https://www.hollys.co.kr/store/korea/korStore2.do?pageNo={page}&sido=&gugun=&store="
+    html = urllib.request.urlopen(Hollys_url)
+    soup_hollys = BeautifulSoup(html,"html.parser")
+    tag_t_body = soup_hollys.find('tbody')
+    for store in tag_t_body.find_all('tr'):
+        if len(store) <= 3:
+            break
+        store_td = store.find_all('td')
+        store_name = store_td[1].string
+        store_sido = store_td[0].string
+        store_address = store_td[3].string
+        store_phone = store_td[4].string
+
+        Hollys_stores.append([store_name] + [store_sido] + [store_address] + [store_phone])
+
+print(f'RESULT of Crawling : \r\n{Hollys_stores}')
+
+#print(Hollys_stores[0])
+import pandas as pd
+
+Hollys_tbl = pd.DataFrame(data=Hollys_stores, columns=('매장','도시','주소','전화번호'))
+
+Hollys_tbl.to_csv("./Hollys_table_EXCEL.csv",encoding='cp949',mode ='w',index=True)
+Hollys_tbl.to_csv("./Hollys_table.csv",encoding='utf-8',mode ='w',index=True)
+
+
 
