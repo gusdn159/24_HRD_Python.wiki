@@ -143,5 +143,7 @@ Hollys_tbl = pd.DataFrame(data=Hollys_stores, columns=('매장','도시','주소
 Hollys_tbl.to_csv("./Hollys_table_EXCEL.csv",encoding='cp949',mode ='w',index=True)
 Hollys_tbl.to_csv("./Hollys_table.csv",encoding='utf-8',mode ='w',index=True)
 
+iterator - 연속적(x)
 
+def
 
